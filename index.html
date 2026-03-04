@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combined Lecture: Referral Services & National Health Policy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET & VARIABLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-dark: #0b0b0b;
+            --bg-gradient-start: #121212;
+            --bg-gradient-end: #1e1e1e;
+            --text-primary: #e0e0e0;
+            --text-secondary: #b0b0b0;
+            --accent-color: #4da6ff; /* Soft blue for emphasis */
+            --gold-accent: #fbbf24; /* VIP Gold */
+            --chat-bubble-bg: #262626;
+            --font-main: 'Merriweather', serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(to bottom, var(--bg-gradient-start), var(--bg-gradient-end));
+            background-attachment: fixed;
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            font-size: 26px; /* Requested size */
+            line-height: 1.8;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- SMOOTH SCROLLING --- */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* --- NOTE MAP / TOC --- */
+        .note-map-container {
+            background: linear-gradient(145deg, #1e1e1e, #121212);
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 30px 20px;
+            margin-bottom: 20px;
+            width: 100%;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            position: relative;
+        }
+
+        .note-map-title {
+            color: var(--accent-color);
+            font-size: 26px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .note-map-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .note-map-list li {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            transition: transform 0.2s, background 0.2s;
+        }
+        
+        .note-map-list li:hover {
+            background: rgba(77, 166, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .note-map-list li::before {
+            content: "🗺️"; 
+            margin-right: 12px;
+            margin-left: 0;
+        }
+
+        .note-map-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 22px;
+            transition: color 0.3s ease;
+        }
+
+        .note-map-link:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- SCROLL PROGRESS BAR --- */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+
+        #progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4da6ff, #00d2ff);
+            width: 0%;
+            transition: width 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(77, 166, 255, 0.5);
+        }
+
+        /* --- LAYOUT CONTAINER --- */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px 100px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- LOGO --- */
+        .logo-container {
+            margin-bottom: 50px;
+            text-align: center;
+            width: 100%;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .logo-img {
+            max-width: 100%;
+            width: 350px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.1));
+        }
+
+        /* --- TOPIC DIVIDER --- */
+        .topic-divider {
+            width: 100%;
+            margin: 60px 0 40px 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .topic-divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(77, 166, 255, 0.5), transparent);
+            z-index: 1;
+        }
+
+        .topic-title {
+            display: inline-block;
+            background-color: var(--bg-gradient-start);
+            padding: 10px 30px;
+            color: var(--accent-color);
+            font-weight: 900;
+            font-size: 22px;
+            border-radius: 50px;
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(77, 166, 255, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- TEXT STYLING & ANIMATION --- */
+        .content-block {
+            width: 100%;
+            margin-bottom: 30px;
+            position: relative;
+            padding: 10px 15px;
+            border-radius: 12px;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .content-block.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        p {
+            margin-bottom: 25px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: #ffffff;
+            font-weight: 900;
+            background: linear-gradient(120deg, rgba(77, 166, 255, 0.2) 0%, rgba(77, 166, 255, 0) 100%);
+            padding: 0 4px;
+            border-radius: 4px;
+        }
+
+        .highlight {
+            color: var(--accent-color);
+            font-style: italic;
+            font-weight: 700;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 20px;
+            margin-bottom: 30px;
+        }
+
+        li {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        li::before {
+            content: "•";
+            color: var(--accent-color);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        /* --- IMAGES IN LECTURE --- */
+        .lecture-image-placeholder {
+            width: 100%;
+            background-color: #2a2a2a;
+            border-radius: 15px;
+            padding: 30px 20px;
+            margin: 30px 0;
+            text-align: center;
+            border: 1px dashed #4da6ff;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+        }
+        
+        .lecture-image-placeholder p {
+            font-size: 20px;
+            color: #aaa;
+            margin: 0;
+        }
+
+        /* --- VIP SECTION & BUTTON --- */
+        .vip-section {
+            margin-top: 60px;
+            text-align: center;
+            background: linear-gradient(145deg, #1e1e1e, #161616);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #333;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 100%;
+        }
+
+        .cta-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 20px 50px;
+            font-family: var(--font-main);
+            font-size: 24px;
+            font-weight: bold;
+            color: #000;
+            background: var(--gold-accent);
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 10px 20px rgba(251, 191, 36, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: pulse-gold 2s infinite;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(251, 191, 36, 0.6);
+        }
+
+        @keyframes pulse-gold {
+            0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(251, 191, 36, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 600px) {
+            body {
+                font-size: 22px; /* Slightly smaller for mobile readability */
+            }
+            .container {
+                padding: 20px 15px;
+            }
+            .logo-img {
+                width: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SCROLL PROGRESS BAR -->
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <div class="container">
+        
+        <!-- LOGO BRANDING -->
+        <div class="logo-container">
+            <img src="https://i.imgur.com/eP0BFrd.png" alt="HGAL Academy Logo" class="logo-img">
+        </div>
+
+        <!-- ========================================== -->
+        <!-- NOTE MAP (TABLE OF CONTENTS)               -->
+        <!-- ========================================== -->
+        <div class="content-block visible">
+            <div class="note-map-container">
+                <div class="note-map-title">🗺️ Your Learning Roadmap</div>
+                <p style="font-size: 18px; text-align: center; color: #aaa; margin-bottom: 25px; line-height: 1.4;">
+                    Here is a map of our journey today! Click any topic below to magically jump straight to it.
+                </p>
+                <ul class="note-map-list">
+                    <li><a href="#topic-1" class="note-map-link">Topic 1: Referral Services in PHC</a></li>
+                    <li><a href="#topic-2" class="note-map-link">Topic 2: National Health Policy</a></li>
+                    <li><a href="#topic-3" class="note-map-link">Topic 3: Health Promotion</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TOPIC 1: REFERRAL SERVICES IN PHC          -->
+        <!-- ========================================== -->
+
+        <div class="topic-divider" id="topic-1">
+            <span class="topic-title">Topic 1: Referral Services in PHC</span>
+        </div>
+
+        <div class="content-block">
+            <p>👋 Welcome to this combined lecture! It is great to have you here.</p>
+        </div>
+
+        <div class="content-block">
+            <p>Right now, we shall dive into a very important topic in health care called <strong>Referral Services in Primary Health Care</strong>. 🏥</p>
+        </div>
+
+        <div class="content-block">
+            <p>I want you to imagine you are playing a team sport, maybe football or basketball. 🏀⚽</p>
+        </div>
+
+        <div class="content-block">
+            <p>If a player has the ball but gets blocked by a giant opponent they can't beat alone, what do they do? They <strong>pass</strong> the ball to a teammate who is in a better position to score, right? ⛹️‍♂️</p>
+        </div>
+
+        <div class="content-block">
+            <p>In medicine, we do something very similar! We call this a <strong>Referral</strong>. It is basically doctors and nurses passing the ball to make sure the patient wins.</p>
+        </div>
+
+        <div class="content-block">
+            <p>So, let's break down the <strong>Definition of Referral Services</strong> in Primary Health Care.</p>
+        </div>
+
+        <div class="content-block">
+            <p>A referral service is simply a process where a health worker temporarily or permanently <span class="highlight">shares or transfers responsibility</span> to another health professional.</p>
+        </div>
+
+        <div class="content-block">
+            <p>Think about it like this: 🧠</p>
+        </div>
+
+        <div class="content-block">
+            <p>Imagine a Community Health Officer working in a small health clinic. A patient comes in with a condition called a <strong>hernia</strong> (a painful bulge in the tummy area). 🤕</p>
+        </div>
+
+        <div class="content-block">
+            <p>The Health Officer knows this needs surgery, which they cannot do at a small clinic because they don't have the big tools. So, they <strong>refer</strong> (transfer) that patient to a Doctor working in a General Hospital who has the tools to fix it. 👨‍⚕️💉</p>
+        </div>
+
+        <div class="content-block">
+            <p>But wait! It also works the other way around. 🔄</p>
+        </div>
+
+        <div class="content-block">
+            <p>Let's say a patient is recovering (we call them a <em>convalescent patient</em>) from a big surgery, and they live near a small Health Post.</p>
+        </div>
+
+        <div class="content-block">
+            <p>A big Comprehensive Health Centre might refer that patient <em>down</em> to the small Health Post just for their daily follow-up checks. This way, the patient is closer to home and doesn't have to travel far! 🏡</p>
+        </div>
+
+        <div class="content-block">
+            <p>Okay, let’s now move on to the structure of our health system so you see where these transfers happen.</p>
+        </div>
+
+        <div class="content-block">
+            <p>Did you know there are <strong>Four Levels of Health Care</strong>? 🏛️</p>
+        </div>
+
+        <div class="content-block">
+            <p>These levels are:</p>
+            <ul>
+                <li><strong>Promotive</strong> (Helping people stay strong and healthy) 💪</li>
+                <li><strong>Preventive</strong> (Stopping sickness before it even starts) 🛡️</li>
+                <li><strong>Secondary</strong> (Treating sickness when it happens) 🩺</li>
+                <li><strong>Tertiary levels</strong> (Treating very complex and difficult sickness) 🏥</li>
+            </ul>
+        </div>
+
+        <div class="content-block">
+            <p>Usually, we group these into three main categories you might have heard of before: <strong>Primary, Secondary, and Tertiary</strong> levels.</p>
+        </div>
+
+        <div class="content-block">
+            <p>Now, here is the secret sauce to making them work together: 🥫</p>
+        </div>
+
+        <div class="content-block">
+            <p>To make sure everyone gets the right medical help exactly when they need it, we must link these levels together. We do this through a <strong>Referral Pathway</strong>.</p>
+        </div>
+
+        <div class="content-block">
+            <p>This pathway connects all these levels so a patient can move smoothly from one to the other, just like walking up or down a staircase. 🔗</p>
+        </div>
+
+        <div class="content-block">
+            <p>Now that we understand the levels, let’s talk about <strong>The Referral System</strong> itself.</p>
+        </div>
+
+        <div class="content-block">
+            <p>We call it a <strong>Two-Way Referral System</strong>. 🛣️↔️</p>
+        </div>
+
+        <div class="content-block">
+            <p>Why "two-way"? Because it’s not a one-way street! Communication goes up (from clinic to hospital), and communication comes back down (from hospital to clinic).</p>
+        </div>
+
+        <div class="content-block">
+            <p>If we don't do this, the quality of care will drop, and we definitely don't want that! 📉</p>
+        </div>
+
+        <div class="content-block">
+            <div class="lecture-image-placeholder">
+                <p>🖼️ Imagine a diagram here: Arrows pointing UP from a small Clinic to a big Hospital, and arrows pointing BACK DOWN from the Hospital to the Clinic.</p>
+                <p style="margin-top: 15px; font-size: 16px; color: #4da6ff; font-weight: bold;">Fig 1: 2-way Referral System</p>
+            </div>
+        </div>
+
+        <div class="content-block">
+            <p>Let’s now dive into the good stuff. Why do we bother with all this organizing? 🤔</p>
+        </div>
+
+        <div class="content-block">
+            <p>Let's look at the <strong>Advantages of the Referral System</strong>.</p>
+        </div>
+
+        <div class="content-block">
+            <p>There are many benefits, but the most obvious one is <strong>money</strong>. 💰</p>
+        </div>
+
+        <div class="content-block">
+            <p>Treatment at the "periphery" (that means the smaller, local units at the edge of town) is much, much <strong>cheaper</strong> than at the big central hospitals.</p>
+        </div>
+
+        <div class="content-block">
+            <p>So, a patient is only expected to be referred to a higher, more expensive unit when the smaller unit truly cannot handle the problem. 🚫</p>
+        </div>
+
+        <div class="content-block">
+            <p>And guess what? As soon as the serious situation is under control, the patient should be transferred <em>back</em> to the lower unit.</p>
+        </div>
+
+        <div class="content-block">
+            <p>This saves cost! 💸 Plus, it gives the big hospitals enough time, beds, and space to focus on the really serious cases that actually need their fancy equipment. ⚡</p>
+        </div>
+
+        <div class="content-block">
+            <p>Next, we’ll look at another huge benefit.</p>
+        </div>
+
+        <div class="content-block">
+            <p>Because the 2-way referral system involves communication both ways, it acts as a <strong>learning process</strong>! 📚</p>
+        </div>
+
+        <div class="content-block">
+            <p>The health team members, especially the community health workers at the small clinics, learn from the reports sent back by the specialized doctors. It makes them smarter and better at their jobs for the next patient.</p>
+        </div>
+
+        <div class="content-block">
+            <p>At this point, it’s important to consider what we need to make this work. We can't just have a system on paper.</p>
+        </div>
+
+        <div class="content-block">
+            <p>For a referral system to be effective, two physical things are super important:</p>
+        </div>
+
+        <div class="content-block">
+            <p>1️⃣ <strong>Transport:</strong> The authorities must provide and organize a good transport system. You can't refer a sick patient if there is no vehicle to move them! 🚑🚗</p>
+        </div>
+
+        <div class="content-block">
+            <p>2️⃣ <strong>Communication:</strong> There should be a solid communication network, especially for administrative tasks. We need to be able to talk to each other to warn the hospital a patient is coming! ☎️📡</p>
+        </div>
+
+        <div class="content-block">
+            <p>That brings us to the end of our exploration of Referral Services. I hope you now understand how health workers pass the "baton" to help patients get the best care! 🏁</p>
+        </div>
+
+
+        <!-- ========================================== -->
+        <!-- TOPIC 2: NATIONAL HEALTH POLICY            -->
+        <!-- ========================================== -->
+
+        <div class="topic-divider" id="topic-2">
+            <span class="topic-title">Topic 2: National Health Policy</span>
+        </div>
+
+        <div class="content-block">
+            <p>Okay, let’s now move on to a broader topic. We've talked about how clinics and hospitals work together, but who makes the big rules for all of them? Let's look at the <strong>National Health Policy</strong>.</p>
+        </div>
+
+        <div class="content-block">
+            <p>Remember that team sport we talked about earlier? ⚽ Without a playbook or a coach telling you the overall strategy for the whole season, everyone would just run around confused, right? A <strong>policy</strong> is exactly like that master playbook for the entire country.</p>
+        </div>
+
+        <div class="content-block">
+            <p>So, let's start with a clear definition. A <span class="highlight">National Health Policy</span> is simply an expression of <strong>goals</strong> for improving the health situation of a country. 📜</p>
+        </div>
+
+        <div class="content-block">
+            <p>It decides what is most important (we call these priorities) and gives us the main direction for achieving those big goals.</p>
+        </div>
+
+        <div class="content-block">
+            <p>Now that we understand this, let’s talk about the specific <strong>Goal of the Health Policy</strong>. 🎯</p>
+        </div>
+
+        <div class="content-block">
+            <p>The main aim here is to build a complete, comprehensive health care system. This system is heavily based on something called <span class="highlight">Primary Health Care</span> (the foundation level we talked about earlier!).</p>
+        </div>
+
+        <div class="content-block">
+            <p>It is designed to be promotive, protective, preventive, restorative, and rehabilitative for <strong>every single citizen</strong>. Nobody gets left behind. 🏥</p>
+        </div>
+
+        <div class="content-block">
+            <p>Basically, the government wants to use the available resources (like government money and hospital equipment) to ensure that every individual and community can live a productive, happy, and socially well life. 🌟</p>
+        </div>
+
+        <div class="content-block">
+            <p>Let’s now dive into the <strong>Reasons for Health Policy Review</strong>. Why did the government need to look at the old playbook and change it? 🤔</p>
+        </div>
+
+        <div class="content-block">
+            <p>Let's travel back in time a bit to understand the story. 🕰️</p>
+        </div>
+
+        <div class="content-block">
+            <p>During the second half of the 1980s, Nigeria actually recorded considerable success! The health system was doing well. The Primary Health Care system was strong, and this helped improve health indicators all over the country.</p>
+        </div>
+
+        <div class="content-block">
+            <p>For example, routine <strong>immunization coverage</strong> (giving children vaccines) increased! 💉</p>
+        </div>
+
+        <div class="content-block">
+            <p>This led to a wonderful reduction in the number of babies and young children dying (we call these infant and child mortality rates). That was great news! 🎉</p>
+        </div>
+
+        <div class="content-block">
+            <p>But... unfortunately, this success was not sustained. We dropped the ball. 😔 By 1993, things started going downward. The health development trend dropped significantly.</p>
+        </div>
+
+        <div class="content-block">
+            <p>Next, we’ll look at the <strong>National Health System</strong> performance to see just how bad things got.</p>
+        </div>
+
+        <div class="content-block">
+            <p>This is a shocking statistic: When the World Health Organization (WHO) ranked health systems globally in the year 2000, Nigeria was ranked <span class="highlight">187th out of 191</span> member states. 📉 That is very, very close to the absolute bottom.</p>
+        </div>
+
+        <div class="content-block">
+            <p>At this point, it’s important to consider the <strong>Health Status</strong> of the country during this bad period. 🩺</p>
+        </div>
+
+        <div class="content-block">
+            <p>Most of the disease burden in Nigeria comes from <strong>preventable diseases</strong>. These are sicknesses we actually know how to stop! 🦠 And a major root cause of these health problems is poverty.</p>
+        </div>
+
+        <div class="content-block">
+            <p>Because of this, our maternal mortality rate (mothers sadly dying during childbirth) and other indicators, like the under-5 mortality rate, were actually <strong>worse</strong> than the average for the rest of Sub-Saharan Africa. 🌍</p>
+        </div>
+
+        <div class="content-block">
+            <p>Let’s now dive into the root causes. We'll start with <strong>Health policy, Legislation, and health reform agents</strong>. What was missing at the leadership level? 🤷‍♂️</p>
+        </div>
+
+        <div class="content-block">
+            <p>Firstly, there was limited capacity to plan or formulate programmes. And even when good plans were made, the implementation and monitoring were weak.</p>
+        </div>
+
+        <div class="content-block">
+            <p>Also, there was <strong>no Act</strong> (no official law) describing the national health system or defining exactly what each level of government (Federal, State, Local) was supposed to do. It was completely unorganized. 🏛️</p>
+        </div>
+
+        <div class="content-block">
+            <p>Now, let's look at <strong>Health service delivery and quality of care</strong>. What was happening inside the hospitals? 🚑</p>
+        </div>
+
+        <div class="content-block">
+            <p>1. Disease programmes like HIV/AIDS, TB, and Malaria, and even reproductive health, were implemented within a <span class="highlight">weak system</span>. Because the foundation was weak, these big programmes made very little impact. 📉</p>
+        </div>
+
+        <div class="content-block">
+            <p>2. Immunization coverage was low again. 💉</p>
+        </div>
+
+        <div class="content-block">
+            <p>3. Maternal (mother) and infant (baby) mortality rates were getting higher. 💔</p>
+        </div>
+
+        <div class="content-block">
+            <p>4. Primary health care facilities—which should be the very first place people go—only served about 5-10% of the patient load. Most people weren't using them at all! 🏥</p>
+        </div>
+
+        <div class="content-block">
+            <p>5. Our secondary and tertiary health care facilities (the big hospitals) had completely outdated equipment. 🖥️❌</p>
+        </div>
+
+        <div class="content-block">
+            <p>6. The <strong>Referral system</strong> (which we just learned about! Moving a patient from a small clinic to a big hospital) was either non-functional or totally ineffective. 🚑💨</p>
+        </div>
+
+        <div class="content-block">
+            <p>Okay, let’s now move on to another big issue: <strong>Drugs</strong>. 💊</p>
+        </div>
+
+        <div class="content-block">
+            <p>7. The "Out of stock syndrome" re-emerged. This means when you went to the hospital to get medicine, the pharmacist would simply tell you, "Sorry, we don't have it." 🚫</p>
+        </div>
+
+        <div class="content-block">
+            <p>Also, <strong>Public-Private Partnership</strong> (which is the government working together with private businesses) was either not in existence or very inefficient. 🤝❌</p>
+        </div>
+
+        <div class="content-block">
+            <p>Next, we’ll look at <strong>Management</strong>. 👔</p>
+        </div>
+
+        <div class="content-block">
+            <p>The management of the nation's limited health resources was ineffective and inefficient. Sadly, there was a culture of <strong>corruption</strong> and people promoting their own self-interest instead of caring for the public good. 💰😞</p>
+        </div>
+
+        <div class="content-block">
+            <p>8. Even the <strong>International Community</strong> faced issues helping us. There was poor coordination of donors and other development partners. It was messy.</p>
+        </div>
+
+        <div class="content-block">
+            <p>Okay, enough of the bad news! Now that we understand the problems, let's talk about the solution: <strong>The Reviewed Policy</strong>. How did they try to fix this? 🛠️</p>
+        </div>
+
+        <div class="content-block">
+            <p>In the new, reviewed policy, <strong>Primary Health Care (PHC)</strong> remains the basic philosophy and strategy. PHC is the main key to attaining "Health for All" people in this country. 🔑</p>
+        </div>
+
+        <div class="content-block">
+            <p>PHC focuses mainly on <span class="highlight">health promotion and prevention</span>. It de-emphasizes just "curative treatment" (which means waiting until someone is already sick to treat them). </p>
+        </div>
+
+        <div class="content-block">
+            <p>Instead, well-defined health promotion strategies can shape and coordinate efforts to improve the health of the masses before they get sick. In other words, PHC is <strong>health promotion driven</strong>. 💪</p>
+        </div>
+
+        <div class="content-block">
+            <p>Let’s now dive into the <strong>KEY POLICY THRUST</strong>. (Thrust means the main driving force or main focus). 🚀</p>
+        </div>
+
+        <div class="content-block">
+            <p>The main feature of the reviewed policy is to <strong>strengthen the national health system</strong>. Why? So that it can provide effective, efficient, quality, accessible, and affordable health services to everyone.</p>
+        </div>
+
+        <div class="content-block">
+            <p>The ultimate goal is to improve the health status of Nigerians by achieving the <strong>Millennium Development Goals (MDGs)</strong> related to health. 🌏 (MDGs were big global goals set by the United Nations to make the world better).</p>
+        </div>
+
+        <div class="content-block">
+            <p>Speaking of goals, let’s look at the specific <strong>TARGETS</strong>. 🎯</p>
+        </div>
+
+        <div class="content-block">
+            <p>The main health policy targets are the exact same as the health targets of the Millennium Development Goals. Here is what they actively aimed to do:</p>
+        </div>
+
+        <div class="content-block">
+            <p>👶 Reduce the <strong>under-5 mortality rate</strong> by two-thirds between 1990 and 2015.</p>
+        </div>
+
+        <div class="content-block">
+            <p>🤰 Reduce the <strong>maternal mortality rate</strong> by three-quarters between 1990 and 2015.</p>
+        </div>
+
+        <div class="content-block">
+            <p>🦠 To have halted by 2015 and begun to reverse the spread of <strong>HIV/AIDS</strong>.</p>
+        </div>
+
+        <div class="content-block">
+            <p>🦟 To have halted by 2015 and begun to reverse the incidence of <strong>malaria</strong> and other major diseases.</p>
+        </div>
+
+        <div class="content-block">
+            <p>At this point, it’s important to consider the <strong>National Health Information System</strong>. 💻</p>
+        </div>
+
+        <div class="content-block">
+            <p>You cannot fix what you don't measure. The availability of accurate, timely, reliable, and relevant information is the most fundamental step towards informed public health action. We need good data to know who is sick and where! 📊</p>
+        </div>
+
+        <div class="content-block">
+            <p>Next, we’ll look at <strong>Fostering Partnership for Health Development</strong>. 🤝</p>
+        </div>
+
+        <div class="content-block">
+            <p>The Federal and State Ministries of Health, along with Local Government Health Authorities, must take appropriate measures to build necessary partnerships. Everyone needs to hold hands and work together to win.</p>
+        </div>
+
+        <div class="content-block">
+            <p>Finally, let's touch on <strong>National Health Research and National Health Acts</strong>. 🔬</p>
+        </div>
+
+        <div class="content-block">
+            <p>Mechanisms shall be devised to promote and support coordinated research activities in high-priority areas. We need science and smart researchers to help us solve these problems! 🧪</p>
+        </div>
+
+        <div class="content-block">
+            <p>And that brings us to the end of our exploration of the National Health Policy! You now know how the health system connects together, and the big playbook that guides it all.</p>
+        </div>
+
+
+        <!-- ========================================== -->
+        <!-- TOPIC 3: HEALTH PROMOTION                  -->
+        <!-- ========================================== -->
+
+        <div class="topic-divider" id="topic-3">
+            <span class="topic-title">Topic 3: Health Promotion</span>
+        </div>
+
+        <div class="content-block">
+            <p>👋 Now that we understand the big health playbook, let’s dive deep into the fascinating world of <strong>Health Promotion</strong>.</p>
+        </div>
+
+        <div class="content-block">
+            <p>Imagine your body is like a super complex machine or a finely tuned musical instrument. 🎸 We want to keep it playing beautiful music for as long as possible!</p>
+        </div>
+
+        <div class="content-block">
+            <p>So, sit back, relax, and let's explore exactly what makes us healthy and how we can keep it that way. 🧘‍♂️</p>
+        </div>
+
+        <div class="content-block">
+            <p>First things first, <strong>What Affects Health?</strong> Why are some people super fit while others struggle? 🤔</p>
+        </div>
+
+        <div class="content-block">
+            <p>Well, the health status of anyone in a community depends a lot on how much they <em>know</em> about what helps them or hurts them.</p>
+        </div>
+
+        <div class="content-block">
+            <p>A smart researcher named <strong>White (1998)</strong> told us that a great many things affect health. To make it easier to understand, she grouped these things into four big categories. Let's look at them! 🔍</p>
+        </div>
+
+        <div class="content-block">
+            <p><strong>1. Genetic & Human Biology 🧬</strong></p>
+            <p>It is not uncommon to hear people say, "Oh, that disease runs in the family." That is because human traits—like your eye color, height, and even risks for certain illnesses—are passed down from parents to children through genes.</p>
+        </div>
+
+        <div class="content-block">
+            <p>So, an individual's genetic make-up (the biological blueprint you were born with) to a large extent affects their state of health.</p>
+        </div>
+
+        <div class="content-block">
+            <p><strong>2. Personal Lifestyle & Behaviour 🏃‍♂️🥗</strong></p>
+            <p>Now, this is the big one! This area exerts the <em>most influence</em> on your health and well-being. And guess what? It is controlled entirely by <strong>you</strong>. 🫵</p>
+        </div>
+
+        <div class="content-block">
+            <p>It is your daily decision whether your habits will promote health or lead to sickness.</p>
+        </div>
+
+        <div class="content-block">
+            <p>Although more people are starting to understand the link between lifestyle and illness, a pretty big chunk of the population is still naive (unaware) of this relationship.</p>
+        </div>
+
+        <div class="content-block">
+            <p>Simply put, health-promoting habits include things like: your daily diet, exercise, personal care, safe sex, avoiding bad stuff like tobacco and drugs, limiting alcohol consumption, and general safety (like wearing a seatbelt!). 🚗</p>
+        </div>
+
+        <div class="content-block">
+            <p>Next, we’ll look at <strong>3. Environmental Influences 🌍</strong></p>
+            <p>This refers to the aggregate (or collection) of all the people, things, conditions, and influences surrounding us.</p>
+        </div>
+
+        <div class="content-block">
+            <p>It could be physical (like the air you breathe), biological (like germs around you), or social (like your friends and neighbors). 🏘️</p>
+        </div>
+
+        <div class="content-block">
+            <p>We are constantly interacting with our environment. We influence it, and it influences us. It’s never static; it’s always changing. And interestingly, our quality of life is greatly affected by this interaction.</p>
+        </div>
+
+        <div class="content-block">
+            <p>Think about it: Human beings function best when the air they breathe, the food they eat, and the houses they live in are of good quality. If these things are bad, they actually promote disease and discomfort. 😷</p>
+        </div>
+
+        <div class="content-block">
+            <p>For instance, in big metropolitan cities with lots of pollution 🏭, "tarry particles" in the dirty air can cause cancer or irritate the eyes and lungs. Overcrowding in cities can quickly spread communicable diseases (infections spread by sneezes and droplets). Even bad housing or poor kitchens can lead to malnutrition!</p>
+        </div>
+
+        <div class="content-block">
+            <p>Also, consider the stress of modern life—traffic, noise, and loneliness. These are linked to high blood pressure and mental issues. Even a little baby inside a mother’s womb (the fetus) is affected by the mother’s environment, like her nutrition or hygiene. 🤰</p>
+        </div>
+
+        <div class="content-block">
+            <p>Finally, the fourth category is <strong>4. Health Care 🏥</strong></p>
+            <p>This includes things like immunization (vaccines), regular hospital check-ups, screening tests, and medicines we take to prevent sickness.</p>
+        </div>
+
+        <div class="content-block">
+            <p>These actions prevent disease-causing organisms from invading our bodies. If we fail to do these things, it could spell doom for the body with serious consequences!</p>
+        </div>
+
+        <div class="content-block">
+            <div style="padding: 20px; background-color: #1a1a1a; border-left: 5px solid #4da6ff; border-radius: 8px;">
+                <p style="margin: 0;">📝 <strong>Quick Check:</strong> Can you identify the factors that enhance or militate (work against) health? <br><br><em>(Hint: Remember the 4 categories we just discussed! Genetics, Lifestyle, Environment, and Health Care!)</em></p>
+            </div>
+        </div>
+
+        <div class="content-block">
+            <p>Okay, let’s now move on to <strong>Defining Health Promotion</strong>. 📈</p>
+        </div>
+
+        <div class="content-block">
+            <p>Now that we understand the factors, what is Health Promotion? This concept, along with self-care, really popped up in the 1970s because people realized that just relying on professional medicine had limits.</p>
+        </div>
+
+        <div class="content-block">
+            <p>There is a very famous document called the <strong>Ottawa Charter</strong>. It is a major milestone in health promotion worldwide. 🗺️</p>
+        </div>
+
+        <div class="content-block">
+            <p>It defines health promotion as: <br><br><span class="highlight">“The process of enabling people to increase control over, and to improve, their health.”</span></p>
+        </div>
+
+        <div class="content-block">
+            <p>To reach complete well-being, you must be able to identify your needs, realize your dreams, and cope with your environment. In this view, Health is seen as a <strong>resource for everyday life</strong>, not just the objective of living. It helps us live better and have more fun! 🎉</p>
+        </div>
+
+        <div class="content-block">
+            <p>🛑 <strong>Wait, is this different from Disease Prevention?</strong></p>
+            <p>Good question! They are closely related and overlap, but the motivation is different.</p>
+        </div>
+
+        <div class="content-block">
+            <ul>
+                <li><strong>Health Promotion:</strong> Motivates you to act positively to reach a <em>higher, more stable level of health</em>. It's about getting stronger and leveling up! 🚀</li>
+                <li><strong>Illness Prevention:</strong> Motivates you to <em>avoid</em> getting sick or declining. It's like putting up your shields for protection! 🛡️</li>
+            </ul>
+        </div>
+
+        <div class="content-block">
+            <p>Health promotion can be <strong>Passive</strong> or <strong>Active</strong>. Let's see the difference.</p>
+        </div>
+
+        <div class="content-block">
+            <p><strong>Passive Strategies:</strong> You benefit without doing anything yourself. Examples include when the city puts fluoride in drinking water to save your teeth, or adds iodine to salt and Vitamin D to milk. You just eat/drink normally, and you get healthy! 🥛</p>
+        </div>
+
+        <div class="content-block">
+            <p><strong>Active Strategies:</strong> This involves <strong>you</strong> doing the hard work. Like choosing to join a weight loss program, going to the gym, or quitting smoking. You are actively involved in improving your wellness. 🏃‍♀️</p>
+        </div>
+
+        <div class="content-block">
+            <p>Let’s now dive into a real-life example to see how everything connects. 🐔</p>
+        </div>
+
+        <div class="content-block">
+            <p>Remember the <strong>Avian Influenza (Bird Flu)</strong> that broke out in parts of Nigeria? This paints a perfect picture of why we need everyone involved.</p>
+        </div>
+
+        <div class="content-block">
+            <p>Because it is deadly and spreads to humans, society got worried. Because it kills chickens, businesses and farmers got worried. It even became political! Fast food joints were at risk. There was a huge fear of "trans-species infection" (the sickness jumping from animals to humans). 🦅➡️👨</p>
+        </div>
+
+        <div class="content-block">
+            <p>This shows that health cannot be effectively promoted unless we combine organizational, social, individual, and environmental efforts. Everyone has to work together to stop it! 🤝</p>
+        </div>
+
+        <div class="content-block">
+            <p>Now that we understand this, let’s talk about <strong>Health Promotion Goals</strong>. 🎯</p>
+        </div>
+
+        <div class="content-block">
+            <p>Two experts, Delaune & Ladner (1998), gave us these important goals:</p>
+            <ul>
+                <li>✨ Respect and support the client's right to make their own decisions.</li>
+                <li>✨ Identify and use the client's natural strengths.</li>
+                <li>✨ Empower clients to promote their own healing. (Make them the hero of their own health story!)</li>
+            </ul>
+        </div>
+
+        <div class="content-block">
+            <p>Next, we’ll look at the <strong>Levels of Preventive Care</strong>. Imagine these as three lines of defense in a castle.</p>
+        </div>
+
+        <div class="content-block">
+            <p><strong>1. Primary Prevention (The Shield 🛡️)</strong><br>
+            This is "true prevention." It happens <em>before</em> any disease even starts. It’s for healthy people. The goal is to decrease vulnerability. Examples: Health education, immunization (vaccines), hygiene, good nutrition, and quarantine.</p>
+        </div>
+
+        <div class="content-block">
+            <p><strong>2. Secondary Prevention (The Detector 🔍)</strong><br>
+            This focuses on people who are already experiencing health problems or are at high risk. It’s about <strong>diagnosis and prompt treatment</strong>. We want to catch the bad guy early to return the patient to normal health quickly! Examples: Screening tests and treating early stages of a disease.</p>
+        </div>
+
+        <div class="content-block">
+            <p><strong>3. Tertiary Prevention (The Repair & Rehab 🛠️)</strong><br>
+            This happens when a defect or disability is permanent. We can't cure it completely, so we try to minimize the bad effects. It involves <strong>rehabilitation</strong>. For example, teaching a blind person how to navigate safely to prevent further injury. The goal is to help them reach their highest possible level of functioning.</p>
+        </div>
+
+        <div class="content-block">
+            <p>At this point, it’s important to consider <strong>Behaviours that Promote Health (Healthy Habits)</strong>.</p>
+        </div>
+
+        <div class="content-block">
+            <p>Have you heard the saying, <em>“Habit is stronger than information”</em>? A habit is like second nature—a reflex. Good habits prevent disorder. So, what are these healthy habits?</p>
+        </div>
+
+        <div class="content-block">
+            <p><strong>🏋️‍♀️ Exercise:</strong> Everyone needs it! There is no magic pill in the world that does what exercise does. It stimulates your blood circulation, respiration (breathing), and muscle tone. A big study of over 11,000 women showed that moving from a sedentary (sitting a lot) lifestyle to a normal active one had huge life-preserving benefits!</p>
+        </div>
+
+        <div class="content-block">
+            <p><strong>🍎 Nutrition and Diet:</strong> This is the "first cousin" to exercise. You need a balanced menu. If you exercise, you need to eat to replace burned calories. We should limit salt, sugar, fat, and red meat, and eat more fresh fruits, vegetables, and grains. And avoid alcohol!</p>
+        </div>
+
+        <div class="content-block">
+            <p><strong>🚽 Elimination:</strong> Your body needs to get rid of waste through the lungs, skin, kidneys, and gut. Eating roughage (like fruits and veggies) helps your gut push solid waste out. Drinking plenty of water helps kidneys flush liquid waste. Avoiding smoke helps your lungs stay clean.</p>
+        </div>
+
+        <div class="content-block">
+            <p><strong>😴 Sleep and Rest:</strong> Most people need 7–8 hours of sleep to recharge their batteries. Sometimes, you just need "rest" (lying relaxed) rather than deep sleep. Meditation or simply emptying your mind can be very restful.</p>
+        </div>
+
+        <div class="content-block">
+            <p><strong>🚿 Personal Hygiene:</strong> Bathing, brushing teeth, and grooming aren't just for looking good—they protect us from infection! Bathing removes pathogens (germs) and stimulates blood flow. Even cutting your nails prevents infection. And don't forget <strong>Dental Care</strong>—brushing and avoiding too much sugar prevents painful cavities!</p>
+        </div>
+
+        <div class="content-block">
+            <p><strong>🧘 Posture & Body Mechanics:</strong> The way you stand, sit, and move matters. Good posture saves energy and prevents your back from hurting.</p>
+        </div>
+
+        <div class="content-block">
+            <p><strong>🔒 Safer Sex:</strong> In the late 20th century, we saw a rise in deadly diseases. This brought about the "doctrine of ABC" to prevent AIDS and other sexually transmitted diseases. Safer sex means choosing partners carefully, mutual fidelity (staying true to one partner), and using condoms when in doubt.</p>
+        </div>
+
+        <div class="content-block">
+            <p><strong>🌳 A Healthy Environment:</strong> As we said earlier, "It is difficult to have optimum health if the environment is not safe." Keep your surroundings clean!</p>
+        </div>
+
+        <div class="content-block">
+            <p><em>Note: As beginning health care providers, students are encouraged to develop their own health-promoting behavior so they can be better role models for their clients! 🦸‍♂️🦸‍♀️</em></p>
+        </div>
+
+        <div class="content-block">
+            <p>Finally, what is <strong>Our Role in Health Promotion</strong>? Health promotion isn't just a job for the government. <strong>Health practitioners play a key role.</strong> 🩺</p>
+        </div>
+
+        <div class="content-block">
+            <p>But the big challenge is: How do we motivate people? Health promotion isn't something we do <em>to</em> a patient (like changing a bandage). It’s something that goes through the entire healthcare process—from assessing what they need to planning their goals.</p>
+        </div>
+
+        <div class="content-block">
+            <p>To be great at this, we need to:</p>
+            <ul>
+                <li>Promote understanding of healthy living.</li>
+                <li>Create a healthy work environment.</li>
+                <li>Facilitate responsibility so clients can confidently choose their own healthy lifestyles.</li>
+                <li>Develop smart strategies based on current health trends.</li>
+            </ul>
+        </div>
+        
+        <div class="content-block">
+            <p>And that concludes our third topic! You now know exactly what health promotion is, the habits that keep us strong, and how we can protect ourselves at every level! 🎉</p>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- VIP PROMO SECTION                          -->
+        <!-- ========================================== -->
+        <div class="content-block visible">
+            <div class="vip-section">
+                <p style="font-size: 35px; margin-bottom: 10px;">💎</p>
+                <p>Join our <strong>VIP</strong> if you're yet to, for more study materials and other bonuses (worth #115,000).</p>
+                <p style="margin-top: 15px; color: #aaa;">For more details click below</p>
+                <p style="margin: 10px 0;">👇</p>
+                <a href="https://tinyurl.com/2dbtvx2b" class="cta-button" target="_blank">Click Here</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- SCROLL PROGRESS BAR LOGIC ---
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        // --- INTERSECTION OBSERVER FOR TEXT ANIMATION ---
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1 // Trigger when 10% of the element is visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Only animate once
+                    }
+                });
+            }, observerOptions);
+
+            const contentBlocks = document.querySelectorAll('.content-block');
+            contentBlocks.forEach(block => {
+                observer.observe(block);
+            });
+        });
+    </script>
+</body>
+</html>
